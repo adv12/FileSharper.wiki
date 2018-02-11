@@ -32,3 +32,8 @@ Below is an example compound condition built from two other conditions.  It will
 
 If you are familiar with UNIX command-line tools, you will note that the search as specified so far is similar to a combination of the `find` and `grep` tools.  This means FileSharper can function as a poor man's [grepWin](http://tools.stefankueng.com/grepWin.html).  The advantage of FileSharper is that arbitrarily complex search conditions can be built, and it's easy to add your own search conditions in code.
 
+# Specifying Additional Fields
+
+The FileSharper UI displays a table of search results that can also be written to a CSV file.  The table contains each file's path and relevant fields produced by the search conditions.  You can add additional fields by selecting items from the "Additional Fields" menus.  Here two additional fields (Line Count and Word Count) have been specified:
+
+![Additional Fields](http://www.flamingtortoise.com/FileSharper/GithubWiki/additionalFields.png)
