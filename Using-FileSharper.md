@@ -26,3 +26,8 @@ You can specify zero or more search conditions for matching files.  If you don't
 
 ![Condition Menu](http://www.flamingtortoise.com/FileSharper/GithubWiki/conditionMenu.png)
 
+Below is an example compound condition built from two other conditions.  It will match all files that are *not* read-only and contain text matched by the case-insensitive regular expression "hello.*world":
+
+![Compound Condition](http://www.flamingtortoise.com/FileSharper/GithubWiki/allCondition.png)
+
+If you are familiar with UNIX command-line tools, you will note that the search as specified so far is similar to a combination of the `find` and `grep` tools.
