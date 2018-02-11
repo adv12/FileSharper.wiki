@@ -22,6 +22,7 @@ There are other, more special-purpose file sources available for searching throu
 
 # Specifying the Search Condition(s)
 
+You can specify zero or more search conditions for matching files.  If you don't specify a search condition, every file provided by the file source will be treated as a match.  You can, instead, select a single condition from the menu or select a compound condition like "All" or "Any" to specify a list of conditions to test.  The condition menu looks like this:
 
+![Condition Menu](http://www.flamingtortoise.com/FileSharper/GithubWiki/conditionMenu.png)
 
-# 
