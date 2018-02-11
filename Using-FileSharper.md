@@ -30,4 +30,5 @@ Below is an example compound condition built from two other conditions.  It will
 
 ![Compound Condition](http://www.flamingtortoise.com/FileSharper/GithubWiki/allCondition.png)
 
-If you are familiar with UNIX command-line tools, you will note that the search as specified so far is similar to a combination of the `find` and `grep` tools.
+If you are familiar with UNIX command-line tools, you will note that the search as specified so far is similar to a combination of the `find` and `grep` tools.  This means FileSharper can function as a poor man's [grepWin](http://tools.stefankueng.com/grepWin.html).  The advantage of FileSharper is that arbitrarily complex search conditions can be built, and it's easy to add your own search conditions in code.
+
