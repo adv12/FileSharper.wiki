@@ -12,6 +12,16 @@ FileSharper will look something like this: ![FileSharper at startup](http://www.
 
 # Selecting a File Source
 
-FileSharper allows you to select a "File Source," which provides the list of files to test and process.  Typically, to search through the filesystem, you will select "Directory search."  By default, this will search your entire C drive recursively for all non-hidden and non-system files:
+FileSharper allows you to select a "file source," which provides the list of files to test and process.  Typically, to search through the filesystem, you will select "Directory Search."  By default, this will search your entire C drive recursively for all non-hidden and non-system files:
 
 ![Directory Search](http://www.flamingtortoise.com/FileSharper/GithubWiki/directorySearch.png)
+
+You can modify the search directory, the file pattern, and other settings in the property editor.  To change the directory, you can manually edit the path or click the "..." button to use a standard Windows file open dialog.
+
+There are other, more special-purpose file sources available for searching through a known list of files.  The "File" file source will read that list from a file, and the "List" file source will allow you to enter the file list in a textbox.
+
+# Specifying the Search Condition(s)
+
+
+
+# 
