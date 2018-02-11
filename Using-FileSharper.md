@@ -10,5 +10,8 @@ If you plan to add functionality to FileSharper or don't trust the binaries, you
 
 FileSharper will look something like this: ![FileSharper at startup](http://www.flamingtortoise.com/FileSharper/GithubWiki/startup.png)
 
+# Selecting a File Source
 
-# 
+FileSharper allows you to select a "File Source," which provides the list of files to test and process.  Typically, to search through the filesystem, you will select "Directory search."  By default, this will search your entire C drive recursively for all non-hidden and non-system files:
+
+![Directory Search](http://www.flamingtortoise.com/GithubWiki/directorySearch.png)
