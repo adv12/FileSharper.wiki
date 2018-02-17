@@ -12,7 +12,7 @@ FileSharper should be set as the startup project.  The business logic is all in 
 
 ![FileSharperCore Expanded](http://www.flamingtortoise.com/FileSharper/GithubWiki/AddingCondition/fileSharperCoreExpanded.png)
 
-The main interfaces and base classes are in the root of FileSharperCore.  Concrete implementations are organized under subdirectories.  There are subdirectories for the four main types of "pluggable items": FileSources, Conditions, FieldSources, and Processors.
+The main interfaces are in the root of FileSharperCore.  Concrete implementations are organized under subdirectories.  There are subdirectories for the four main types of "pluggable items": FileSources, Conditions, FieldSources, and Processors.
 
 # Add a New Condition Class
 
@@ -63,3 +63,26 @@ Then, add a member variable named m_Parameters of type `FileDateComparisonParame
     private FileDateComparisonParameters m_Parameters = new FileDateComparisonParameters();
     ...
     public override object Parameters => m_Parameters;
+
+The file should now look something like this:
+
+![Parameters](http://www.flamingtortoise.com/FileSharper/GithubWiki/AddingCondition/parameters.png)
+
+The user interface control used to display the parameters for editing will, by default, show them in alphabetical order.  To show properties in another order, it must be provided with explicit ordering information via attributes.  This results in an unfortunate sprinkling of UI-related code in the FileSharperCore library.  To specify the display order of the properties in `FileDateComparisonParameters`, add this `using` statement to the top of the file:
+
+    using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
+
+Then decorate the properties with attributes like this:
+
+    public class FileDateComparisonParameters
+    {
+        [PropertyOrder(1, UsageContextEnum.Both)]
+        public FileDateType FileDateType { get; set; }
+        [PropertyOrder(2, UsageContextEnum.Both)]
+        public TimeComparisonType ComparisonType { get; set; }
+        [PropertyOrder(3, UsageContextEnum.Both)]
+        public DateTime Date { get; set; } = DateTime.Now;
+        [PropertyOrder(4, UsageContextEnum.Both)]
+        public string OutputFormat { get; set; } = "yyyy/MM/dd hh:mm:ss tt";
+    }
+
