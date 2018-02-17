@@ -47,3 +47,11 @@ You can specify file processors to run either on all files tested or only the fi
 # Saving a Search
 
 You can save a search for later use via the Save menu item in the File menu.
+
+# Running a Search
+
+To run a search, click the "Search" button.  Results are shown in the grid at the bottom of the window:
+
+![Running a Search](http://www.flamingtortoise.com/FileSharper/GithubWiki/runningSearch.png)
+
+You can limit the number of results that are shown in the grid by changing the number in the text box labeled "Display only first."  This only affects the user interface and not the search itself.  To limit the number of results from the search itself, check the "Stop after" checkbox and enter a number.
