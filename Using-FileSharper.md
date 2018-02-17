@@ -8,7 +8,9 @@ FileSharper binaries are currently being published via ClickOnce to http://www.f
 
 If you plan to add functionality to FileSharper or don't trust the binaries, you should be able to clone the repository, open the solution in Visual Studio, set FileSharper as the startup project, and click "Start" to build and run.  (The first build may take a while because NuGet packages must be downloaded.)
 
-FileSharper will look something like this: ![FileSharper at startup](http://www.flamingtortoise.com/FileSharper/GithubWiki/UsingFileSharper/startup.png)
+FileSharper will look something like this:
+
+![FileSharper at startup](http://www.flamingtortoise.com/FileSharper/GithubWiki/UsingFileSharper/startup.png)
 
 # Selecting a File Source
 
