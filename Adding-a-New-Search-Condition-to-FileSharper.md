@@ -1,6 +1,6 @@
 Adding a new search condition to FileSharper is relatively simple.  It typically only requires you to add two classes: one implementing `ICondition` and one with public properties for any parameters used by the condition.  It's not necessary to add anything manually to the user interface; FileSharper uses reflection to build a user interface at runtime for any conditions it finds in the FileSharperCore assembly.
 
-This tutorial will walk through the process of adding a "File Date" condition from scratch.  (This condition already exists in the repository but will be recreated for purposes of explanation.)  The condition will compare a file's created, modified, or accessed date to a date provided by the user to test whether the date is less than, greater than, or equal to the specified date.
+This tutorial will walk through the process of adding a "File Date" condition from scratch.  (This condition already exists in the repository but will be recreated for purposes of explanation.)  The condition will compare a file's created, modified, or accessed date to a date provided by the user to test whether the date is before or after the specified date.
 
 # Load FileSharper.sln in Visual Studio 2017 and Look Around
 
@@ -58,7 +58,9 @@ Rather than create a whole new file for the parameters, FileSharper code has a c
         public string OutputFormat { get; set; } = "yyyy/MM/dd hh:mm:ss tt";
     }
 
-Then, add a member variable named m_Parameters of type `FileDateComparisonParameters` to the `FileDateCondition` class and update the `Parameters` property to return it:
+(Notice that two of the properties (`FileDateType` and `ComparisonType`) are of enum type.  The enums used here are defined in a file called Enums.cs at the root of FileSharperCore.  You may need to define new enums for parameter types you add yourself.)
+
+Next, add a member variable named m_Parameters of type `FileDateComparisonParameters` to the `FileDateCondition` class and update the `Parameters` property to return it:
 
     private FileDateComparisonParameters m_Parameters = new FileDateComparisonParameters();
     ...
@@ -86,3 +88,82 @@ Then decorate the properties with attributes like this:
         public string OutputFormat { get; set; } = "yyyy/MM/dd hh:mm:ss tt";
     }
 
+`FileDateComparisonParameters` needs one more minor tweak to work correctly in the user interface: an `Editor` attribute that serves as a hint to the UI as to what type of editor to show for the `Date` property.  Add this line above the declaration of the `Date` property:
+
+        [Editor(typeof(DateTimePickerEditor), typeof(DateTimePicker))]
+
+# Handle Columns
+
+Conditions can return zero or more informational columns in addition to reporting whether they match a particular file.  There are two column-related properties we have yet to implement: `ColumnCount` and `ColumnHeaders`.
+
+In addition to reporting whether a file's date matched the user's specifications, it's useful to report the file's date itself.  So we will report one column of data in our results.  FileSharper needs to know at initialization of a search how many columns a condition will generate.  So we return "1" from the `ColumnCount` property:
+
+    public override int ColumnCount => 1;
+
+We also need to report the column names.  Because we're allowing the user to choose which type of date to test (created, modified, or accessed), we can return a column header that reflects the user's choice.  So we implement `ColumnHeaders` like this:
+
+        public override string[] ColumnHeaders
+        {
+            get
+            {
+                string headerText = string.Empty;
+                switch (m_Parameters.FileDateType)
+                {
+                    case FileDateType.Created:
+                        headerText = "Created Date";
+                        break;
+                    case FileDateType.Modified:
+                        headerText = "Last Modified Date";
+                        break;
+                    default:
+                        headerText = "Last Accessed Date";
+                        break;
+                }
+                return new string[] { headerText };
+            }
+        }
+
+# Implement the `Matches` Method
+
+The only thing left to do is to implement the `Matches` method that tests whether a file matches the condition.  Here is the full implementation for this condition:
+
+        public override MatchResult Matches(FileInfo file, Dictionary<Type, IFileCache> fileCaches, CancellationToken token)
+        {
+            DateTime fileDate;
+            switch (m_Parameters.FileDateType)
+            {
+                case FileDateType.Created:
+                    fileDate = file.CreationTime;
+                    break;
+                case FileDateType.Modified:
+                    fileDate = file.LastWriteTime;
+                    break;
+                default:
+                    fileDate = file.LastAccessTime;
+                    break;
+            }
+            bool matches = false;
+            switch (m_Parameters.ComparisonType)
+            {
+                case TimeComparisonType.After:
+                    matches = (fileDate > m_Parameters.Date);
+                    break;
+                default:
+                    matches = (fileDate < m_Parameters.Date);
+                    break;
+            }
+            MatchResultType resultType = matches ? MatchResultType.Yes : MatchResultType.No;
+            return new MatchResult(resultType, new string[] { fileDate.ToString(m_Parameters.OutputFormat) });
+        }
+
+The logic isn't complicated, but the method signature and return value are worth discussion.
+
+`Matches` is called once for each file tested.  The `FileInfo` passed into `Matches` is the file to test.  The `fileCaches` parameter is a way to cache data for sharing between conditions for performance reasons and can be ignored for the purpose of this tutorial.  The `CancellationToken` is for allowing the user to exit your condition early if it is time-consuming to run.  It can also be ignored for now.
+
+`Matches` returns a `MatchResult` object, which has a `MatchResultType` (Yes, No, or NotApplicable) and an array of values corresponding to the columns discussed above.
+
+You should now be able to build and run FileSharper and see your condition in action:
+
+![New Condition Appears](http://www.flamingtortoise.com/FileSharper/GithubWiki/AddingCondition/newConditionAppears.png)
+
+![editingNewCondition](http://www.flamingtortoise.com/FileSharper/GithubWiki/AddingCondition/editingNewCondition.png)
